@@ -1,0 +1,258 @@
+{
+  "generatedAt": "2026-03-31T22:41:36.414Z",
+  "fileCount": 107,
+  "engineImportFiles": [
+    "components/scene/CameraController.tsx",
+    "components/scene/GridFloor.tsx",
+    "components/scene/PhysicsLoop.tsx",
+    "components/scene/Player.tsx",
+    "components/scene/ProjectSprites.tsx",
+    "components/scene/TargetCube.tsx",
+    "components/ui/ControlPanel.tsx",
+    "components/ui/Header.tsx",
+    "core/RuntimeFacade.ts",
+    "core/runtime/executionEngine.ts"
+  ],
+  "storeImportFiles": [
+    "App.tsx",
+    "components/ai/AIChatPanel.tsx",
+    "components/ai/CodeGenerator.tsx",
+    "components/ai/ErrorDiagnosisPanel.tsx",
+    "components/ai/LearningDashboard.tsx",
+    "components/blocks/BlocklyWorkspace.tsx",
+    "components/blocks/blockDefinitions.ts",
+    "components/scene/ParticlesLayer.tsx",
+    "components/scene/Player.tsx",
+    "components/scene/ProjectSprites.tsx",
+    "components/ui/ControlPanel.tsx",
+    "components/ui/Header.tsx",
+    "components/ui/SpritePanel.tsx",
+    "components/ui/StatusBar.tsx",
+    "core/runtime/executionEngine.ts",
+    "core/runtime/executionEngineV2.ts"
+  ],
+  "penetrations": [
+    {
+      "file": "components/blocks/blockDefinitions.ts",
+      "layer": "blocks",
+      "import": "@/store/useStore",
+      "kind": "blocks→store",
+      "severity": "warn",
+      "note": "Codegen 层读 store（多为下拉选项）；理想应经 facade 或注入 options"
+    },
+    {
+      "file": "components/blocks/BlocklyWorkspace.tsx",
+      "layer": "blocks",
+      "import": "@/store/useStore",
+      "kind": "blocks→store",
+      "severity": "warn",
+      "note": "Codegen 层读 store（多为下拉选项）；理想应经 facade 或注入 options"
+    },
+    {
+      "file": "components/scene/CameraController.tsx",
+      "layer": "scene",
+      "import": "@/core/runtime/executionEngineV2",
+      "kind": "scene→engine",
+      "severity": "warn",
+      "note": "Scene 直接调引擎：适合 register/事件上报；长期可收敛为 registerSceneHooks(facade)"
+    },
+    {
+      "file": "components/scene/GridFloor.tsx",
+      "layer": "scene",
+      "import": "@/core/runtime/executionEngineV2",
+      "kind": "scene→engine",
+      "severity": "warn",
+      "note": "Scene 直接调引擎：适合 register/事件上报；长期可收敛为 registerSceneHooks(facade)"
+    },
+    {
+      "file": "components/scene/ParticlesLayer.tsx",
+      "layer": "scene",
+      "import": "@/store/useStore",
+      "kind": "scene→store",
+      "severity": "info",
+      "note": "渲染层订阅 store 属正常数据流"
+    },
+    {
+      "file": "components/scene/PhysicsLoop.tsx",
+      "layer": "scene",
+      "import": "@/core/runtime/executionEngineV2",
+      "kind": "scene→engine",
+      "severity": "warn",
+      "note": "Scene 直接调引擎：适合 register/事件上报；长期可收敛为 registerSceneHooks(facade)"
+    },
+    {
+      "file": "components/scene/Player.tsx",
+      "layer": "scene",
+      "import": "@/store/useStore",
+      "kind": "scene→store",
+      "severity": "info",
+      "note": "渲染层订阅 store 属正常数据流"
+    },
+    {
+      "file": "components/scene/Player.tsx",
+      "layer": "scene",
+      "import": "@/core/runtime/executionEngineV2",
+      "kind": "scene→engine",
+      "severity": "warn",
+      "note": "Scene 直接调引擎：适合 register/事件上报；长期可收敛为 registerSceneHooks(facade)"
+    },
+    {
+      "file": "components/scene/ProjectSprites.tsx",
+      "layer": "scene",
+      "import": "@/core/runtime/executionEngineV2",
+      "kind": "scene→engine",
+      "severity": "warn",
+      "note": "Scene 直接调引擎：适合 register/事件上报；长期可收敛为 registerSceneHooks(facade)"
+    },
+    {
+      "file": "components/scene/ProjectSprites.tsx",
+      "layer": "scene",
+      "import": "@/store/useStore",
+      "kind": "scene→store",
+      "severity": "info",
+      "note": "渲染层订阅 store 属正常数据流"
+    },
+    {
+      "file": "components/scene/TargetCube.tsx",
+      "layer": "scene",
+      "import": "@/core/runtime/executionEngineV2",
+      "kind": "scene→engine",
+      "severity": "warn",
+      "note": "Scene 直接调引擎：适合 register/事件上报；长期可收敛为 registerSceneHooks(facade)"
+    },
+    {
+      "file": "components/ui/ControlPanel.tsx",
+      "layer": "ui",
+      "import": "@/core/runtime/executionEngineV2",
+      "kind": "ui→engine",
+      "severity": "info",
+      "note": "控制面板调引擎属正常"
+    },
+    {
+      "file": "components/ui/Header.tsx",
+      "layer": "ui",
+      "import": "@/core/runtime/executionEngineV2",
+      "kind": "ui→engine",
+      "severity": "info",
+      "note": "控制面板调引擎属正常"
+    },
+    {
+      "file": "core/runtime/executionEngine.ts",
+      "layer": "runtime",
+      "import": "@/store/useStore",
+      "kind": "runtime→store",
+      "severity": "info",
+      "note": "引擎写 store 为设计内行为"
+    },
+    {
+      "file": "core/runtime/executionEngineV2.ts",
+      "layer": "runtime",
+      "import": "@/store/useStore",
+      "kind": "runtime→store",
+      "severity": "info",
+      "note": "引擎写 store 为设计内行为"
+    }
+  ],
+  "topImportPrefixes": [
+    [
+      "@",
+      158
+    ],
+    [
+      "react",
+      63
+    ],
+    [
+      "@radix-ui",
+      34
+    ],
+    [
+      "lucide-react",
+      28
+    ],
+    [
+      ".",
+      25
+    ],
+    [
+      "blockly",
+      13
+    ],
+    [
+      "class-variance-authority",
+      12
+    ],
+    [
+      "framer-motion",
+      9
+    ],
+    [
+      "@react-three",
+      7
+    ],
+    [
+      "zustand",
+      7
+    ],
+    [
+      "three",
+      3
+    ],
+    [
+      "recharts",
+      2
+    ],
+    [
+      "react-day-picker",
+      1
+    ],
+    [
+      "embla-carousel-react",
+      1
+    ],
+    [
+      "cmdk",
+      1
+    ],
+    [
+      "vaul",
+      1
+    ],
+    [
+      "react-hook-form",
+      1
+    ],
+    [
+      "input-otp",
+      1
+    ],
+    [
+      "react-resizable-panels",
+      1
+    ],
+    [
+      "next-themes",
+      1
+    ],
+    [
+      "sonner",
+      1
+    ],
+    [
+      "cannon-es",
+      1
+    ],
+    [
+      "clsx",
+      1
+    ],
+    [
+      "tailwind-merge",
+      1
+    ],
+    [
+      "react-dom",
+      1
+    ]
+  ]
+}

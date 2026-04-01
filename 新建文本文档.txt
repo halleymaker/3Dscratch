@@ -1,0 +1,652 @@
+Phase 1 里程碑3：完整积木系统实现
+
+一、里程碑概述
+
+1.1 目标
+
+实现剩余76个积木，完成134个积木的完整3D编程系统，为Phase 2的AI集成打下坚实基础。
+
+开发模式: 自主增量开发
+- 模式: 基于现有代码库的增量实现
+- 策略: 分模块并行开发，自动测试
+
+
+开发约束:
+  - 必须遵循现有代码规范
+  - 必须向后兼容
+  - 必须通过自动化测试
+  - 必须保持性能基准
+
+
+1.3 成功指标
+
+指标类型 目标值 测量方法
+
+功能完成度 76/76 积木实现 自动化测试覆盖率
+
+代码质量 测试覆盖率 > 85% Jest覆盖率报告
+
+性能保持 无性能回归 性能基准测试
+
+兼容性 全浏览器支持 自动化兼容性测试
+
+二、积木实现任务清单
+
+2.1 任务分解 (76个积木)
+
+2.1.1 侦测类积木 (20个) - 绿色(#5CB1D6)
+
+模块ID: BLOCK_SENSING
+
+任务ID 积木ID 积木名称 技术要点 预计工时 依赖 测试用例数
+
+S001 sensing_touchingobject 碰到[角色]? 射线检测优化 6h 无 3
+
+S002 sensing_touchingcolor 碰到颜色[#FF0000]? 像素颜色检测 8h S001 3
+
+S003 sensing_coloristouchingcolor 颜色[#FF0000]碰到[#00FF00]? 双色碰撞检测 8h S002 3
+
+S004 sensing_distanceto 到[鼠标指针]的距离 3D空间距离计算 6h 无 2
+
+S005 sensing_askandwait 询问[名字]并等待 对话框系统 8h UI组件 3
+
+S006 sensing_answer 回答 获取对话框响应 4h S005 2
+
+S007 sensing_keypressed 按下[空格]键? 键盘状态扩展 4h 事件系统 3
+
+S008 sensing_mousedown 鼠标按下? 鼠标状态检测 4h 事件系统 2
+
+S009 sensing_mousex 鼠标的x坐标 屏幕转3D坐标 6h 坐标系 3
+
+S010 sensing_mousey 鼠标的y坐标 屏幕转3D坐标 6h 坐标系 3
+
+S011 sensing_loudness 响度 Web Audio API集成 8h 音频系统 3
+
+S012 sensing_timer 计时器 高精度计时器 6h 无 3
+
+S013 sensing_resettimer 计时器归零 计时器重置 2h S012 2
+
+S014 sensing_of [角色]的[x坐标] 属性读取器 6h 反射系统 4
+
+S015 sensing_current 当前[分钟] 时间读取器 4h Date API 3
+
+S016 sensing_dayssince2000 2000年至今的天数 日期计算 4h 日期计算 2
+
+S017 sensing_username 用户名 用户身份系统 4h 用户系统 2
+
+S018 sensing_loud 响度? (布尔值) 阈值检测 4h S011 2
+
+S019 sensing_setdragmode 将拖拽模式设为[可拖动] 拖拽控制 6h 交互系统 3
+
+S020 sensing_videoon 视频[运动]于[角色] 摄像头集成 12h WebRTC 4
+
+技术规格:
+// 侦测积木统一接口
+interface ISensingBlock {
+  // 输入参数验证
+  validateInputs(): boolean;
+  
+  // 执行检测
+  executeSensing(): any;
+  
+  // 返回结果格式化
+  formatResult(value: any): Blockly.BlockValue;
+}
+
+
+2.1.2 运算类积木 (25个) - 深绿(#59C059)
+
+模块ID: BLOCK_OPERATORS
+
+任务ID 积木ID 积木名称 技术要点 预计工时 依赖 测试用例数
+
+O001 math_number 数字[123] 基础数字输入 2h 无 2
+
+O002 math_arithmetic [1] + [1] 四则运算 6h 无 8
+
+O003 math_single sqrt(9) 单参数数学函数 8h 无 10
+
+O004 math_trig sin(90) 三角函数 6h 无 6
+
+O005 math_constant π 数学常数 2h 无 3
+
+O006 math_number_property [9]是偶数? 数字属性 6h 无 5
+
+O007 math_round 四舍五入(3.4) 舍入函数 4h 无 4
+
+O008 math_mod (7) mod (3) 取模运算 4h 无 4
+
+O009 math_constrain 限制(10,0,5) 范围限制 4h 无 4
+
+O010 math_random_int 在(1)到(10)间随机选一个数 随机整数 4h 无 4
+
+O011 math_random_float 随机小数 随机浮点数 4h 无 3
+
+O012 math_atan2 atan2(y:1,x:1) 反正切 6h 无 4
+
+O013 math_log ln(10) 对数函数 4h 无 4
+
+O014 math_pow 2 ^ 3 幂运算 4h 无 4
+
+O015 math_is_finite 数字[10]有限? 有限性检测 4h 无 3
+
+O016 math_is_nan 数字[NaN]是NaN? NaN检测 4h 无 3
+
+O017 logic_compare [1] < [2] 比较运算 6h 无 12
+
+O018 logic_operation <>与<> 逻辑运算 6h 无 8
+
+O019 logic_negate 不<> 逻辑非 4h 无 4
+
+O020 logic_boolean <true> 布尔值 2h 无 2
+
+O021 logic_null null 空值 2h 无 2
+
+O022 logic_ternary 如果<>那么<>否则<> 三元运算 6h 控制流 6
+
+O023 text "hello" 文本输入 2h 无 2
+
+O024 text_join 连接"hello" "world" 字符串连接 4h 无 4
+
+O025 text_length "hello"的长度 字符串长度 4h 无 3
+
+技术规格:
+// 运算积木数学引擎
+class MathEngine {
+  // 安全计算
+  static safeEval(expression: string, context: object): any;
+  
+  // 向量运算
+  static vectorAdd(v1: Vector3, v2: Vector3): Vector3;
+  static vectorDistance(v1: Vector3, v2: Vector3): number;
+  
+  // 3D数学
+  static degreesToRadians(deg: number): number;
+  static radiansToDegrees(rad: number): number;
+  
+  // 随机数生成
+  static randomInt(min: number, max: number): number;
+  static randomFloat(min: number, max: number): number;
+}
+
+
+2.1.3 变量类积木 (13个) - 橙色(#FF8C1A)
+
+模块ID: BLOCK_VARIABLES
+
+任务ID 积木ID 积木名称 技术要点 预计工时 依赖 测试用例数
+
+V001 variables_set 将[myVar]设为[0] 变量赋值 6h 变量系统 4
+
+V002 variables_change 将[myVar]增加[1] 变量增减 6h V001 4
+
+V003 variables_get [myVar] 变量读取 4h V001 3
+
+V004 variables_show 显示变量[myVar] 变量监视器 8h UI组件 4
+
+V005 variables_hide 隐藏变量[myVar] 变量隐藏 6h V004 3
+
+V006 lists_create_with 建立列表[list] 列表创建 8h 数据结构 4
+
+V007 lists_add 将[thing]加入[list] 列表添加 6h V006 4
+
+V008 lists_delete 删除[list]的第(1)项 列表删除 6h V006 4
+
+V009 lists_insert 在[list]的第(1)项前插入[thing] 列表插入 6h V006 4
+
+V010 lists_replace 将[list]的第(1)项替换为[thing] 列表替换 6h V006 4
+
+V011 lists_get [list]的第(1)项 列表读取 6h V006 4
+
+V012 lists_length [list]的长度 列表长度 4h V006 3
+
+V013 lists_contains [list]包含[thing]? 列表包含检测 6h V006 4
+
+技术规格:
+// 变量系统架构
+class VariableSystem {
+  // 变量存储
+  private variables: Map<string, VariableValue>;
+  private lists: Map<string, VariableValue[]>;
+  
+  // 变量作用域
+  scope: 'global' | 'sprite' | 'local';
+  
+  // 变量操作
+  setVariable(name: string, value: any): void;
+  getVariable(name: string): any;
+  changeVariable(name: string, delta: number): void;
+  
+  // 列表操作
+  createList(name: string, initialValues: any[]): void;
+  getListItem(listName: string, index: number): any;
+  setListItem(listName: string, index: number, value: any): void;
+  
+  // 持久化
+  saveToStorage(): void;
+  loadFromStorage(): void;
+}
+
+
+2.1.4 3D扩展积木 (18个) - 青色(#00B3B3)
+
+模块ID: BLOCK_3D_EXTENDED
+
+任务ID 积木ID 积木名称 技术要点 预计工时 依赖 测试用例数
+
+3D001 3d_set_gravity 设置重力[9.8] 物理引擎集成 10h 物理系统 4
+
+3D002 3d_enable_physics 启用物理[是] 物理开关 6h 3D001 3
+
+3D003 3d_set_bounciness 设置弹力[0.5] 物理材质 8h 3D001 3
+
+3D004 3d_set_friction 设置摩擦力[0.3] 物理材质 8h 3D001 3
+
+3D005 3d_apply_force 施加力[x:0,y:10,z:0] 力应用 10h 3D001 4
+
+3D006 3d_set_mass 设置质量[1.0] 物理属性 6h 3D001 3
+
+3D007 3d_set_rigidbody 设为刚体[是] 刚体设置 8h 3D001 3
+
+3D008 3d_set_trigger 设为触发器[是] 碰撞触发器 8h 3D001 3
+
+3D009 3d_camera_follow 摄像机跟随[角色] 摄像机控制 10h 摄像机系统 4
+
+3D010 3d_switch_view 切换视角[第一人称] 视角切换 8h 摄像机系统 4
+
+3D011 3d_create_particles 创建粒子[火花]数量[100] 粒子系统 12h 特效系统 4
+
+3D012 3d_play_animation 播放动画[walk] 3D动画 10h 动画系统 4
+
+3D013 3d_stop_animation 停止动画 动画控制 6h 3D012 3
+
+3D014 3d_set_material 设置材质[金属] 材质系统 8h 渲染系统 4
+
+3D015 3d_add_light 添加光源[点光源] 动态光照 10h 光照系统 4
+
+3D016 3d_set_shadow 设置阴影[是] 阴影控制 8h 渲染系统 3
+
+3D017 3d_play_3d_sound 播放3D音效[beep]位置[x:0,y:0,z:0] 空间音频 12h 音频系统 4
+
+3D018 3d_raycast 射线检测从[x:0,y:0,z:0]到[x:10,y:0,z:0] 物理检测 10h 物理系统 4
+
+技术规格:
+// 3D物理引擎接口
+class PhysicsEngine3D {
+  // 物理世界
+  world: CANNON.World;
+  
+  // 物体管理
+  bodies: Map<string, CANNON.Body>;
+  
+  // 物理属性设置
+  setGravity(value: number): void;
+  setBounciness(bodyId: string, value: number): void;
+  setFriction(bodyId: string, value: number): void;
+  
+  // 力应用
+  applyForce(bodyId: string, force: Vector3): void;
+  applyImpulse(bodyId: string, impulse: Vector3): void;
+  
+  // 碰撞检测
+  raycast(start: Vector3, end: Vector3): RaycastResult;
+  
+  // 同步Three.js
+  update(deltaTime: number): void;
+}
+
+
+2.2 系统架构增强任务
+
+2.2.1 物理引擎集成
+
+// 任务: INTEGRATE_PHYSICS_ENGINE
+任务描述: 集成cannon-es物理引擎
+技术栈: cannon-es@0.20.0 + Three.js
+接口要求:
+  - 物理世界与渲染世界同步
+  - 支持刚体和触发器
+  - 碰撞事件系统
+  - 性能优化(60fps)
+
+实现步骤:
+  1. 安装依赖: npm install cannon-es
+  2. 创建PhysicsManager类
+  3. 实现物理-渲染同步
+  4. 集成碰撞检测
+  5. 性能优化
+  
+测试要求:
+  - 物理模拟准确性
+  - 碰撞检测正确性
+  - 性能基准测试
+
+
+2.2.2 粒子系统实现
+
+// 任务: IMPLEMENT_PARTICLE_SYSTEM
+任务描述: 实现GPU粒子系统
+技术栈: Three.js Points + ShaderMaterial
+功能要求:
+  - 支持多种粒子效果(火花、烟雾、火焰)
+  - GPU加速渲染
+  - 粒子生命周期管理
+  - 发射器控制
+
+实现步骤:
+  1. 创建ParticleEmitter基类
+  2. 实现特定效果发射器
+  3. 集成ShaderMaterial
+  4. 性能优化(批量渲染)
+  
+性能指标:
+  - 支持1000+粒子 @60fps
+  - 内存使用<50MB
+  - 启动时间<100ms
+
+
+2.2.3 音频系统增强
+
+// 任务: ENHANCE_AUDIO_SYSTEM
+任务描述: 实现3D空间音频
+技术栈: Web Audio API + Three.js
+功能要求:
+  - 3D空间定位音频
+  - 音频混响效果
+  - 多音轨管理
+  - 音量/音高控制
+
+实现步骤:
+  1. 创建AudioContext管理器
+  2. 实现PannerNode空间定位
+  3. 添加混响效果器
+  4. 音频资源预加载
+  
+兼容性要求:
+  - 支持Chrome/Firefox/Safari
+  - 自动降级方案
+  - 移动端静音处理
+
+四、开发计划
+
+4.1 时间规划 (3周，15个工作日)
+
+gantt
+    title 里程碑3开发计划 (AI Agent执行)
+    dateFormat  YYYY-MM-DD
+    
+    section 第1周 (基础积木实现)
+    侦测类积木实现     :a1, 2026-04-14, 5d
+    运算类积木基础     :a2, 2026-04-14, 3d
+    变量系统架构       :a3, 2026-04-15, 3d
+    
+    section 第2周 (3D系统集成)
+    3D物理引擎集成     :b1, 2026-04-19, 4d
+    粒子系统实现       :b2, 2026-04-20, 3d
+    音频系统增强       :b3, 2026-04-22, 3d
+    
+    section 第3周 (集成优化)
+    剩余积木实现       :c1, 2026-04-25, 3d
+    性能优化           :c2, 2026-04-26, 3d
+    完整测试           :c3, 2026-04-28, 4d
+    文档和交付         :c4, 2026-04-30, 2d
+
+
+五、技术实现规范
+
+5.1 积木实现标准
+
+// 积木实现接口标准
+interface IBlockImplementation {
+  // 基本属性
+  id: string;
+  category: BlockCategory;
+  colour: number;
+  
+  // 功能实现
+  defineBlock(): void;
+  generateCode(block: Blockly.Block): string;
+  validateInputs(block: Blockly.Block): ValidationResult;
+  
+  // 3D集成
+  execute3D?(context: ExecutionContext3D): Promise<void>;
+  updateVisuals?(sprite: Sprite3D): void;
+  
+  // 测试支持
+  getTestCases(): ITestCase[];
+  getPerformanceTests(): IPerformanceTest[];
+}
+
+// 示例实现
+class MotionMoveForwardBlock implements IBlockImplementation {
+  id = 'motion_moveforward';
+  category = 'motion';
+  colour = 230;
+  
+  defineBlock() {
+    Blockly.Blocks[this.id] = {
+      init: function() {
+        // 实现...
+      }
+    };
+  }
+  
+  generateCode(block: Blockly.Block) {
+    // 代码生成...
+  }
+}
+
+
+5.2 3D引擎集成标准
+
+// 3D系统集成接口
+interface I3DSystem {
+  // 初始化
+  initialize(config: SystemConfig): Promise<void>;
+  
+  // 资源管理
+  loadResources(resources: Resource[]): Promise<void>;
+  unloadResources(resourceIds: string[]): void;
+  
+  // 执行控制
+  executeCommand(command: I3DCommand): Promise<CommandResult>;
+  stopExecution(): void;
+  pauseExecution(): void;
+  
+  // 性能监控
+  getPerformanceMetrics(): PerformanceMetrics;
+  optimizePerformance(): void;
+  
+  // 清理
+  dispose(): void;
+}
+
+// 物理系统实现
+class PhysicsSystem3D implements I3DSystem {
+  async initialize(config: PhysicsConfig) {
+    this.world = new CANNON.World();
+    this.world.gravity.set(0, -9.82, 0);
+  }
+  
+  async executeCommand(command: PhysicsCommand) {
+    switch(command.type) {
+      case 'apply_force':
+        return this.applyForce(command);
+      case 'set_gravity':
+        return this.setGravity(command);
+    }
+  }
+}
+
+六、质量保证体系
+
+6.1 自动测试流水线
+
+CI/CD流水线:
+  触发条件: 每次提交
+  执行步骤:
+    1. 代码规范检查
+      - 命令: npm run lint
+      - 要求: 0错误
+      
+    2. 单元测试
+      - 命令: npm test
+      - 要求: 覆盖率>85%
+      - 超时: 5分钟
+      
+    3. 集成测试
+      - 命令: npm run test:integration
+      - 要求: 通过率100%
+      - 超时: 10分钟
+      
+    4. 性能测试
+      - 命令: npm run test:performance
+      - 要求: 无性能回归
+      - 基准: 保存历史数据
+      
+    5. 构建检查
+      - 命令: npm run build
+      - 要求: 构建成功
+      - 产物: 可部署包
+      
+    6. 安全扫描
+      - 工具: npm audit
+      - 要求: 无高危漏洞
+      
+  失败处理:
+    - 自动回滚
+    - 通知开发者
+    - 生成报告
+
+
+6.2 代码质量监控
+
+// 代码质量监控配置
+const qualityMetrics = {
+  // 复杂度监控
+  complexity: {
+    cyclomatic: 10,      // 圈复杂度上限
+    cognitive: 15,       // 认知复杂度上限
+    halstead: 20         // 霍尔斯特德复杂度上限
+  },
+  
+  // 重复代码检测
+  duplication: {
+    enabled: true,
+    threshold: 5,        // 重复率上限%
+    minTokens: 10        // 最小令牌数
+  },
+  
+  // 依赖分析
+  dependencies: {
+    maxDepth: 4,         // 依赖深度上限
+    circular: false,     // 禁止循环依赖
+    unused: true         // 检测未使用依赖
+  },
+  
+  // 安全规则
+  security: {
+    xss: 'error',        // XSS漏洞
+    injection: 'error',  // 注入漏洞
+    crypto: 'error'      // 加密漏洞
+  }
+};
+
+
+6.3 性能监控
+
+// 性能监控配置
+class PerformanceMonitor {
+  // 监控指标
+  metrics = {
+    // 积木相关
+    blockDrag: new Metric('block-drag'),
+    codeGenerate: new Metric('code-generate'),
+    commandExecute: new Metric('command-execute'),
+    
+    // 3D相关
+    renderFPS: new Metric('render-fps'),
+    physicsUpdate: new Metric('physics-update'),
+    memoryUsage: new Metric('memory-usage'),
+    
+    // 网络相关
+    loadTime: new Metric('load-time'),
+    resourceLoad: new Metric('resource-load')
+  };
+  
+  // 阈值配置
+  thresholds = {
+    'block-drag': { max: 200, unit: 'ms' },
+    'render-fps': { min: 30, unit: 'fps' },
+    'memory-usage': { max: 500, unit: 'MB' }
+  };
+  
+  // 报警机制
+  alerts = {
+    onThresholdExceeded: (metric, value) => {
+      console.warn(`[PERFORMANCE] ${metric} exceeded: ${value}`);
+      // 自动降级策略
+      if (metric === 'render-fps') {
+        this.enablePerformanceMode();
+      }
+    }
+  };
+}
+
+
+七、交付物规范
+
+7.1 代码交付清单
+
+# 必须交付的文件结构
+deliverables/
+├── src/
+│   ├── blocks/                    # 76个新积木
+│   │   ├── sensing/              # 20个侦测积木
+│   │   │   ├── touchingObject.js
+│   │   │   ├── distanceTo.js
+│   │   │   └── ... (20 files)
+│   │   ├── operators/            # 25个运算积木
+│   │   ├── variables/            # 13个变量积木
+│   │   └── 3d/                   # 18个3D扩展积木
+│   ├── core/                     # 增强核心
+│   │   ├── PhysicsEngine.js      # 物理引擎
+│   │   ├── ParticleSystem.js     # 粒子系统
+│   │   ├── AudioSystem3D.js      # 3D音频
+│   │   └── VariableSystem.js     # 变量系统
+│   ├── systems/                  # 子系统
+│   │   ├── physics/              # 物理系统
+│   │   ├── particles/            # 粒子系统
+│   │   └── audio/                # 音频系统
+│   └── examples/                 # 新增示例
+│       ├── physics-demo.js       # 物理演示
+│       ├── particle-demo.js      # 粒子演示
+│       ├── audio-demo.js         # 音频演示
+│       └── variable-demo.js      # 变量演示
+├── tests/                        # 测试代码
+│   ├── unit/                     # 单元测试
+│   │   ├── blocks/               # 积木测试
+│   │   └── core/                 # 核心测试
+│   ├── integration/              # 集成测试
+│   └── performance/              # 性能测试
+└── docs/                         # 文档
+    ├── api/                      # API文档
+    ├── guides/                   # 使用指南
+    └── examples/                 # 示例文档
+
+
+八、风险与缓解
+
+8.1 技术风险矩阵
+
+风险ID 风险描述 可能性 影响 缓解措施 监控指标
+
+TECH-001 物理引擎性能问题 中 高 简化物理，LOD，Worker线程 物理帧率>60fps
+
+TECH-002 3D音频兼容性 高 中 功能降级，多格式支持 音频播放成功率>95%
+
+TECH-003 粒子系统内存泄漏 中 高 对象池，自动清理，内存监控 内存增长<1MB/s
+
+TECH-004 复杂积木执行超时 低 中 超时控制，异步执行，进度反馈 执行超时率<1%
+
+TECH-005 浏览器内存限制 中 高 内存优化，资源释放，大场景分块 内存使用<500MB

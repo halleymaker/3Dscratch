@@ -1,0 +1,176 @@
+/* 数字孪生AI编程教育平台 - 应用样式 */
+
+/* Blockly 自定义样式 */
+.blocklySvg {
+  background-color: #0F172A !important;
+}
+
+.blocklyToolboxDiv {
+  background-color: #1E293B !important;
+  border-right: 1px solid #334155 !important;
+}
+
+.blocklyFlyout {
+  background-color: #1E293B !important;
+}
+
+.blocklyFlyoutBackground {
+  fill: #1E293B !important;
+  fill-opacity: 0.95 !important;
+}
+
+.blocklyScrollbarHandle {
+  fill: #3B82F6 !important;
+  fill-opacity: 0.5 !important;
+}
+
+.blocklyScrollbarBackground {
+  fill: #1E293B !important;
+  fill-opacity: 0.5 !important;
+}
+
+/* 积木样式 */
+.blocklyPath {
+  stroke: rgba(255, 255, 255, 0.2) !important;
+  stroke-width: 1px !important;
+}
+
+/* 选中积木高亮 */
+.blocklySelected > .blocklyPath {
+  stroke: #FFFFFF !important;
+  stroke-width: 2px !important;
+  filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.5));
+}
+
+/* 积木拖拽时的样式 */
+.blocklyDragging > .blocklyPath {
+  opacity: 0.9;
+}
+
+/* 积木连接指示器 */
+.blocklyInsertionMarker > .blocklyPath {
+  fill: #22C55E !important;
+  fill-opacity: 0.3 !important;
+}
+
+/* 垃圾桶 */
+.blocklyTrash {
+  fill: #EF4444 !important;
+}
+
+/* 工具箱分类 */
+.blocklyTreeRow {
+  height: 36px !important;
+  line-height: 36px !important;
+  padding: 0 12px !important;
+  border-radius: 6px !important;
+  margin: 2px 4px !important;
+  transition: background-color 0.2s ease;
+}
+
+.blocklyTreeRow:hover {
+  background-color: rgba(59, 130, 246, 0.2) !important;
+}
+
+.blocklyTreeSelected {
+  background-color: rgba(59, 130, 246, 0.3) !important;
+}
+
+.blocklyTreeLabel {
+  color: #F8FAFC !important;
+  font-family: 'Nunito', 'PingFang SC', 'Microsoft YaHei', sans-serif !important;
+  font-size: 14px !important;
+}
+
+/* 滚动条样式 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0F172A;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
+
+/* 输入框焦点样式 */
+input:focus, textarea:focus {
+  outline: none;
+  border-color: #3B82F6 !important;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+}
+
+/* 颜色选择器样式 */
+input[type="color"] {
+  border: none;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+}
+
+input[type="color"]::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+input[type="color"]::-webkit-color-swatch {
+  border: 1px solid #334155;
+  border-radius: 4px;
+}
+
+/* 动画效果 */
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.5;
+  }
+  100% {
+    transform: scale(1.2);
+    opacity: 0;
+  }
+}
+
+.pulse-ring {
+  animation: pulse-ring 1s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* 禁用文本选择 */
+.no-select {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* 3D场景画布 */
+canvas {
+  display: block;
+}
+
+/* 响应式布局 */
+@media (max-width: 1024px) {
+  .flex-1 > div:first-child {
+    width: 55% !important;
+  }
+  
+  .flex-1 > div:last-child {
+    width: 45% !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .flex-1 {
+    flex-direction: column !important;
+  }
+  
+  .flex-1 > div:first-child,
+  .flex-1 > div:last-child {
+    width: 100% !important;
+    height: 50% !important;
+  }
+}
