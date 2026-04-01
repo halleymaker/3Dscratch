@@ -7,6 +7,9 @@ dist/
 test-results/
 playwright-report/
 
+# Coverage
+coverage/
+
 # OS / editor
 .DS_Store
 Thumbs.db
